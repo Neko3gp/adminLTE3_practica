@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdminLTE 3 | Dashboard</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" th:href="@{/plugins/fontawesome-free/css/all.min.css}">
+  <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+  <link rel="stylesheet" th:href="@{/dist/css/adminlte.min.css}">
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <a href="/" class="brand-link">
+      <span class="brand-text font-weight-light" style="margin-left: 15px;"><strong>A</strong> Practica</span>
+    </a>
+
+    <div class="sidebar">
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="image">
+          <img th:src="@{/dist/img/user2-160x160.jpg}" class="img-circle elevation-2" alt="User Image">
+        </div>
+        <div class="info">
+          <a href="#" class="d-block" th:text="${usuario.nombre}">Usuario</a>
+        </div>
+      </div>
+
+      <div class="form-inline">
+        <div class="input-group" data-widget="sidebar-search">
+          <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
+          <div class="input-group-append">
+            <button class="btn btn-sidebar">
+              <i class="fas fa-search fa-fw"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <li class="nav-item">
+            <a href="/" class="nav-link">
+              <i class="nav-icon fas fa-home"></i>
+              <p>Home</p>
+            </a>
+          </li>
+          
+          <li class="nav-header">LABELS</li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <i class="nav-icon far fa-circle text-danger"></i>
+              <p class="text">Important</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <i class="nav-icon far fa-circle text-warning"></i>
+              <p>Warning</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <i class="nav-icon far fa-circle text-info"></i>
+              <p>Informational</p>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="content-wrapper">
+    
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0 text-dark">Hola</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Tarea</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+
+		  <div class="col-lg-3 col-6">
+		    <div class="small-box bg-info">
+		      <div class="inner">
+		        <h3 th:text="${lista.size()}"></h3>
+		        <p>New Orders</p>
+		      </div>
+		      <div class="icon"><i class="ion ion-bag"></i></div>
+		      <a href="#dropOrders" class="small-box-footer" data-toggle="collapse">
+		        More info <i class="fas fa-arrow-circle-right"></i>
+		      </a>
+		    </div>
+		    <div class="collapse mt-2" id="dropOrders">
+		      <div class="card card-body p-2">
+		        <ul class="list-group list-group-flush mb-0">
+		          <li class="list-group-item" th:each="o:${lista}" th:text="${o.producto}"></li>
+		        </ul>
+		      </div>
+		    </div>
+		  </div>
+		  
+		  <div class="col-lg-3 col-6 position-relative">
+		    <div class="small-box bg-success">
+		      <div class="inner">
+		        <h3 th:text="${bounceRate}"></h3>
+		        <p>Bounce Rate</p>
+		      </div>
+		      <div class="icon">
+		        <i class="ion ion-stats-bars"></i>
+		      </div>
+		      <a href="#bounceDrop" class="small-box-footer" data-toggle="collapse">
+		        More info <i class="fas fa-arrow-circle-right"></i>
+		      </a>
+		    </div>
+			<div class="collapse mt-2" id="bounceDrop">
+		      <div class="card card-body p-2">
+		        <ul class="list-group list-group-flush mb-0">
+		          <li class="list-group-item" th:each="b:${bounce}" th:text="${b}"></li> 
+		        </ul>
+		      </div>
+		    </div>
+		  </div>
+
+		  <div class="col-lg-3 col-6">
+		    <div class="small-box bg-warning">
+		      <div class="inner">
+		        <h3 th:text="${listaU.size()}"></h3>
+		        <p>User Registrations</p>
+		      </div>
+		      <div class="icon"><i class="ion ion-person-add"></i></div>
+		      <a href="#dropUsers" class="small-box-footer" data-toggle="collapse">
+		        More info <i class="fas fa-arrow-circle-right"></i>
+		      </a>
+		    </div>
+		    <div class="collapse mt-2" id="dropUsers">
+		      <div class="card card-body p-2">
+		        <ul class="list-group list-group-flush mb-0">
+		          <li class="list-group-item" th:each="u:${listaU}" th:text="${u.nombre}"></li>
+		        </ul>
+		      </div>
+		    </div>
+		  </div>
+
+		  <div class="col-lg-3 col-6">
+		    <div class="small-box bg-danger">
+		      <div class="inner">
+		        <h3 th:text="${listaN.size()}"></h3>
+		        <p>Unique Visitors</p>
+		      </div>
+		      <div class="icon"><i class="ion ion-pie-graph"></i></div>
+		      <a href="#dropVisitors" class="small-box-footer" data-toggle="collapse">
+		        More info <i class="fas fa-arrow-circle-right"></i>
+		      </a>
+		    </div>
+		    <div class="collapse mt-2" id="dropVisitors">
+		      <div class="card card-body p-2">
+		        <ul class="list-group list-group-flush mb-0">
+		          <li class="list-group-item" th:each="v:${listaN}" th:text="${v}"></li>
+		        </ul>
+		      </div>
+		    </div>
+		  </div>
+
+		</div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script th:src="@{/plugins/jquery/jquery.min.js}"></script>
+<script th:src="@{/plugins/bootstrap/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/dist/js/adminlte.js}"></script>
+
+</body>
+</html>
