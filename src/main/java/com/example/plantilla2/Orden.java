@@ -1,4 +1,4 @@
-package com.exaample.prueba_template; 
+package com.example.plantilla2; 
 
 public class Orden {
     private String producto;

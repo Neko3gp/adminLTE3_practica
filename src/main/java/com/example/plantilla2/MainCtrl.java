@@ -1,4 +1,4 @@
-package com.exaample.prueba_template; // Asegúrate de que este paquete coincida con el tuyo
+package com.example.plantilla2; // Asegúrate de que este paquete coincida con el tuyo
 
 import org.springframework.ui.Model;
 import java.util.ArrayList;
@@ -12,37 +12,41 @@ public class MainCtrl {
     @GetMapping("/")
     public String raiz(Model model) {
         
-        // 1. Usuario principal (Tom Brady)
-        Usuario usuario = new Usuario("Tom Brady", "tom@example.com");
+       
+        Usuario usuario = new Usuario("Nicolás Paúl Nevárez Loera", "a367886@uach.mx");
         model.addAttribute("usuario", usuario);
 
-        // 2. Órdenes (Bolsas, Tazas...)
+        
         List<Orden> lista = new ArrayList<>();
-        lista.add(new Orden("Bolsas"));
-        lista.add(new Orden("Tazas"));
-        lista.add(new Orden("Camisetas"));
-        lista.add(new Orden("Carpetas"));
+        lista.add(new Orden("Sombreros"));
+        lista.add(new Orden("Boinas"));
+        lista.add(new Orden("Chongos samoranos"));
+        lista.add(new Orden("papelerías"));
         model.addAttribute("lista", lista);
         
-        // 3. Bounce Rate (Salio, Entro...)
-        List<String> bounce = new ArrayList<>();
-        bounce.add("Salio");
-        bounce.add("Salio");
-        bounce.add("Entro");
-        bounce.add("Entro");
-        bounce.add("Salio");
-        model.addAttribute("bounce", bounce);
-        model.addAttribute("bounceRate", "60.0%"); // Pasamos el porcentaje exacto de tu foto
         
-        // 4. Usuarios Registrados (Maria Gonzales)
+        List<String> bounce = new ArrayList<>();
+        bounce.add("Hola");
+        bounce.add("Bye");
+        bounce.add("Arriba");
+        bounce.add("Abajo");
+        bounce.add("Fuera");
+        model.addAttribute("bounce", bounce);
+        model.addAttribute("bounceRate", "60.0%"); 
+        
+        
         List<Usuario> listaU = new ArrayList<>();
-        listaU.add(new Usuario("Maria Gonzales", "maria@example.com"));
+        listaU.add(new Usuario("josesito", "josesito@example.com"));
+        listaU.add(new Usuario("panchillo", "panchillo@example.com"));
         model.addAttribute("listaU", listaU);
         
-        // 5. Visitantes Únicos (Jack Ross, Nick Russo)
+        
         List<String> listaN = new ArrayList<>();
-        listaN.add("Jack Ross");
-        listaN.add("Nick Russo");
+        listaN.add("gatillo");
+        listaN.add("perrito");
+        listaN.add("pelonsillo");
+        listaN.add("patillo");
+        listaN.add("apestosillo");
         model.addAttribute("listaN", listaN);
         
         return "index";
